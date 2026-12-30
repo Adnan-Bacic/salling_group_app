@@ -3,7 +3,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import BottomNavigator from './BottomNavigator';
 import { RootNavigation } from '../services';
 
-const Navigator: React.FunctionComponent = (): React.ReactElement => {
+const Navigator = () => {
   return (
     <NavigationContainer
       ref={RootNavigation.navigationRef}

@@ -6,13 +6,13 @@ interface ProductSuggestionItemInterface extends FoodItemBaseInterface {
   children: React.ReactNode;
   price: number;
 }
-const ProductSuggestionItem: React.FunctionComponent<ProductSuggestionItemInterface> = ({
+const ProductSuggestionItem = ({
   children,
   actionContent,
   title,
   image,
   price,
-}): React.ReactElement => {
+}: ProductSuggestionItemInterface) => {
   return (
     <FoodItemTemplate
       title={title}

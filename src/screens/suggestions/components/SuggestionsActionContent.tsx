@@ -5,9 +5,9 @@ import {
 import * as Paper from 'react-native-paper';
 import { links } from 'src/utility';
 
-const SuggestionsActionContent: React.FunctionComponent<any> = ({
+const SuggestionsActionContent = ({
   navigation, item1,
-}): React.ReactElement => {
+}: any) => {
   const onPressLink = () => {
     const url = item1.link;
 

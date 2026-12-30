@@ -10,7 +10,7 @@ type ParamList = {
 
 const SuggestionsStack = createNativeStackNavigator<ParamList>();
 
-const AntiFoodWasteNavigator: React.FunctionComponent = (): React.ReactElement => {
+const AntiFoodWasteNavigator = () => {
   return (
     <SuggestionsStack.Navigator>
       <SuggestionsStack.Screen

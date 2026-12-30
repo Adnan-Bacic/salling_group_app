@@ -9,7 +9,7 @@ type ParamList = {
 
 const StoresStack = createNativeStackNavigator<ParamList>();
 
-const StoresNavigator: React.FunctionComponent = (): React.ReactElement => {
+const StoresNavigator = () => {
   return (
     <StoresStack.Navigator>
       <StoresStack.Screen

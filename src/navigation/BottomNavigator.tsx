@@ -10,9 +10,9 @@ import SuggestionsNavigator from './SuggestionsNavigator';
 const Tab = createBottomTabNavigator();
 
 // https://callstack.github.io/react-native-paper/docs/components/BottomNavigation/BottomNavigationBar
-const MaterialTabBar: React.FunctionComponent<BottomTabBarProps> = ({
+const MaterialTabBar = ({
   navigation, state, descriptors, insets,
-}): React.ReactElement => {
+}: BottomTabBarProps) => {
   const { colors } = useTheme();
 
   return (
@@ -55,7 +55,7 @@ const MaterialTabBar: React.FunctionComponent<BottomTabBarProps> = ({
   );
 };
 
-const renderTabBar = (props: BottomTabBarProps): React.ReactElement => {
+const renderTabBar = (props: BottomTabBarProps) => {
   return (
     <MaterialTabBar
       {...props}
@@ -63,7 +63,7 @@ const renderTabBar = (props: BottomTabBarProps): React.ReactElement => {
   );
 };
 
-const BottomNavigator: React.FunctionComponent = (): React.ReactElement => {
+const BottomNavigator = () => {
   return (
     <Tab.Navigator
       tabBar={renderTabBar}

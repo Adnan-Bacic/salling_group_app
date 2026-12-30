@@ -4,7 +4,7 @@ import {
 } from 'react-native';
 import * as Paper from 'react-native-paper';
 
-const NoResults: React.FunctionComponent = (): React.ReactElement => {
+const NoResults = () => {
   return (
     <View
       style={styles.container}

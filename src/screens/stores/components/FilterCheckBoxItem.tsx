@@ -11,9 +11,9 @@ interface FilterCheckBoxItemInterface {
   status: StatusType;
   onPress: () => void;
 }
-const FilterCheckBoxItem: React.FunctionComponent<FilterCheckBoxItemInterface> = ({
+const FilterCheckBoxItem = ({
   title, status, onPress,
-}): React.ReactElement => {
+}: FilterCheckBoxItemInterface) => {
   return (
     <View
       style={styles.container}

@@ -17,9 +17,9 @@ interface FoodWasteInterface {
     }
   }
 }
-const AntiFoodWasteStore: React.FunctionComponent<FoodWasteInterface> = ({
+const AntiFoodWasteStore = ({
   route,
-}): React.ReactElement => {
+}: FoodWasteInterface) => {
   const { id } = route.params;
 
   const dispatch = useAppDispatch();
@@ -41,7 +41,7 @@ const AntiFoodWasteStore: React.FunctionComponent<FoodWasteInterface> = ({
   }, [dispatch, id]);
 
   const renderFoodItem = ({ item }: any) => {
-    const ActionContent: React.FunctionComponent = (): React.ReactElement => {
+    const ActionContent = () => {
       return (
         <Paper.Button>
           todo

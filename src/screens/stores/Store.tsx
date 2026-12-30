@@ -20,9 +20,9 @@ interface StoreInterface {
     }
   }
 }
-const Store: React.FunctionComponent<StoreInterface> = ({
+const Store = ({
   route,
-}): React.ReactElement => {
+}: StoreInterface) => {
   const stores = useAppSelector(storesSelector);
 
   const { id } = route.params;

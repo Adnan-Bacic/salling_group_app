@@ -9,10 +9,10 @@ import { enums } from '../helpers';
 interface StoreItemInterface extends StoreItemBaseInterface {
   attributes: Record<string, unknown>;
 }
-const StoreItem: React.FunctionComponent<StoreItemInterface> = ({
+const StoreItem = ({
   name, street, city, zip, country, attributes,
   actionContent,
-}): React.ReactElement => {
+}: StoreItemInterface) => {
   return (
     <StoreItemTemplate
       name={name}

@@ -5,10 +5,10 @@ import { StoreItemTemplate, StoreItemBaseInterface } from 'src/components';
 interface StoreItemInterface extends StoreItemBaseInterface {
   amount: number;
 }
-const StoreItem: React.FunctionComponent<StoreItemInterface> = ({
+const StoreItem = ({
   name, street, city, zip, country, amount,
   actionContent,
-}): React.ReactElement => {
+}: StoreItemInterface) => {
   return (
     <StoreItemTemplate
       name={name}

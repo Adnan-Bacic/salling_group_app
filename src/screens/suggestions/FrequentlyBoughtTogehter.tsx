@@ -15,9 +15,9 @@ interface FrequentlyBoughtTogehterProps {
     }
   }
 }
-const FrequentlyBoughtTogehter: React.FunctionComponent<FrequentlyBoughtTogehterProps> = ({
+const FrequentlyBoughtTogehter = ({
   navigation, route,
-}): React.ReactElement => {
+}: FrequentlyBoughtTogehterProps) => {
   const { id } = route.params;
 
   const [isLoading, setIsLoading] = useState(false);

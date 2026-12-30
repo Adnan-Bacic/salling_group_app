@@ -10,12 +10,12 @@ export interface FoodItemBaseInterface {
   title: string;
   image: string;
 }
-const FoodItemTemplate: React.FunctionComponent<FoodItemBaseInterface> = ({
+const FoodItemTemplate = ({
   children,
   actionContent,
   title,
   image,
-}): React.ReactElement => {
+}: FoodItemBaseInterface) => {
   return (
     <View
       style={styles.container}

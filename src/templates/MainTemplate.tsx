@@ -4,9 +4,9 @@ import { View, StyleSheet } from 'react-native';
 interface MainTemplateInterface {
   children: React.ReactNode;
 }
-const MainTemplate: React.FunctionComponent<MainTemplateInterface> = ({
+const MainTemplate = ({
   children,
-}): React.ReactElement => {
+}: MainTemplateInterface) => {
   return (
     <View
       style={styles.container}

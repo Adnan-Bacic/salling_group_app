@@ -13,10 +13,10 @@ export interface StoreItemBaseInterface {
   country: string;
   actionContent: React.ReactElement;
 }
-const StoreItemTemplate: React.FunctionComponent<StoreItemBaseInterface> = ({
+const StoreItemTemplate = ({
   children, name, street, city, zip, country,
   actionContent,
-}): React.ReactElement => {
+}: StoreItemBaseInterface) => {
   return (
     <View
       style={styles.container}

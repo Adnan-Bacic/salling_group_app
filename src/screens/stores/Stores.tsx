@@ -16,9 +16,9 @@ interface StoresInterface {
   navigation: any
 }
 
-const Stores: React.FunctionComponent<StoresInterface> = ({
+const Stores = ({
   navigation,
-}): React.ReactElement => {
+}: StoresInterface) => {
   const [filtersShown, setFiltersShown] = useState(false);
 
   // OPTIONS FOR SEARCH
@@ -117,9 +117,9 @@ const Stores: React.FunctionComponent<StoresInterface> = ({
   ]);
 
   const renderStoreItem = ({ item }: any) => {
-    const ActionContent: React.FunctionComponent<any> = ({
+    const ActionContent = ({
       item1,
-    }): React.ReactElement => {
+    }: any) => {
       const stylesButtons = StyleSheet.create({
         container: {
           width: '100%',

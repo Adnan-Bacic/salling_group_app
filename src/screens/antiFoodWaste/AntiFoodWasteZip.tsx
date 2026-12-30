@@ -19,9 +19,9 @@ interface FoodWasteInterface {
   navigation: any;
 }
 
-const AntiFoodWasteZip: React.FunctionComponent<FoodWasteInterface> = ({
+const AntiFoodWasteZip = ({
   navigation,
-}): React.ReactElement => {
+}: FoodWasteInterface) => {
   const [zip, setZip] = useState('');
   const [prevZip, setPrevZip] = useState('');
 
@@ -56,7 +56,7 @@ const AntiFoodWasteZip: React.FunctionComponent<FoodWasteInterface> = ({
   };
 
   const renderStoreItem = ({ item }: any) => {
-    const ActionContent: React.FunctionComponent<any> = (): React.ReactElement => {
+    const ActionContent = () => {
       const onPressItemButton = () => {
         navigation.navigate('AntiFoodWasteStore', {
           id: item.store.id,

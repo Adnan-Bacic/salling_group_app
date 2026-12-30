@@ -9,7 +9,7 @@ type ParamList = {
 
 const FoodWasteStack = createNativeStackNavigator<ParamList>();
 
-const AntiFoodWasteNavigator: React.FunctionComponent = (): React.ReactElement => {
+const AntiFoodWasteNavigator = () => {
   return (
     <FoodWasteStack.Navigator>
       <FoodWasteStack.Screen

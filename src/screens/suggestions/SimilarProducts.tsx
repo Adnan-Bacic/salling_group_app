@@ -15,9 +15,9 @@ interface SimilarProductsInterface {
     }
   }
 }
-const SimilarProducts: React.FunctionComponent<SimilarProductsInterface> = ({
+const SimilarProducts = ({
   navigation, route,
-}): React.ReactElement => {
+}: SimilarProductsInterface) => {
   const { id } = route.params;
 
   const [isLoading, setIsloading] = useState(false);

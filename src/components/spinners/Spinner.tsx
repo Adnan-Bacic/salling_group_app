@@ -4,7 +4,7 @@ import {
 } from 'react-native';
 import * as Paper from 'react-native-paper';
 
-const Spinner: React.FunctionComponent = (): React.ReactElement => {
+const Spinner = () => {
   return (
     <View
       style={styles.container}

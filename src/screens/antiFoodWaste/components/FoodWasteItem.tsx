@@ -12,7 +12,7 @@ interface FoodWasteItemInterface extends FoodItemBaseInterface {
   currency: string;
   stockUnit: 'kg' | 'each';
 }
-const FoodWasteItem: React.FunctionComponent<FoodWasteItemInterface> = ({
+const FoodWasteItem = ({
   actionContent,
   title,
   image,
@@ -23,7 +23,7 @@ const FoodWasteItem: React.FunctionComponent<FoodWasteItemInterface> = ({
   discount,
   currency,
   stockUnit,
-}): React.ReactElement => {
+}: FoodWasteItemInterface) => {
   return (
     <FoodItemTemplate
       title={title}

@@ -14,9 +14,9 @@ interface RelevantProductsProps {
   navigation: any;
 }
 
-const RelevantProducts: React.FunctionComponent<RelevantProductsProps> = ({
+const RelevantProducts = ({
   navigation,
-}): React.ReactElement => {
+}: RelevantProductsProps) => {
   const [query, setQuery] = useState('');
   const [prevQuery, setPrevQuery] = useState('');
 

@@ -12,9 +12,9 @@ interface FilterRadioButtonItemInterface {
   value: string;
   onPress: () => void;
 }
-const FilterRadioButtonItem: React.FunctionComponent<FilterRadioButtonItemInterface> = ({
+const FilterRadioButtonItem = ({
   title, status, value, onPress,
-}): React.ReactElement => {
+}: FilterRadioButtonItemInterface) => {
   return (
     <View
       style={styles.container}
