@@ -18,8 +18,6 @@ interface SimilarProductsInterface {
 const SimilarProducts = ({
   navigation, route,
 }: SimilarProductsInterface) => {
-  const { id } = route.params;
-
   const [isLoading, setIsloading] = useState(false);
 
   const suggestions = useAppSelector(suggestionsSelector);
@@ -30,13 +28,13 @@ const SimilarProducts = ({
     const getItems = async () => {
       setIsloading(true);
 
-      await dispatch(functions.suggestions.getSimilarProducts(id));
+      await dispatch(functions.suggestions.getSimilarProducts(route.params.id));
 
       setIsloading(false);
     };
 
     getItems();
-  }, [dispatch, id]);
+  }, [dispatch, route.params.id]);
 
   const renderItem = ({ item }: any) => {
     return (

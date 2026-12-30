@@ -25,10 +25,8 @@ const Store = ({
 }: StoreInterface) => {
   const stores = useAppSelector(storesSelector);
 
-  const { id } = route.params;
-
   const currentStore = stores.storesData?.find((store) => {
-    return store.id === id;
+    return store.id === route.params.id;
   });
 
   const [filtersShown, setFiltersShown] = useState(false);

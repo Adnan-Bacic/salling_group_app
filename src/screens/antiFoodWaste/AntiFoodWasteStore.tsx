@@ -20,8 +20,6 @@ interface FoodWasteInterface {
 const AntiFoodWasteStore = ({
   route,
 }: FoodWasteInterface) => {
-  const { id } = route.params;
-
   const dispatch = useAppDispatch();
 
   const foodWaste = useAppSelector(foodWasteSelector);
@@ -32,13 +30,13 @@ const AntiFoodWasteStore = ({
     const getItems = async () => {
       setIsLoading(true);
 
-      await dispatch(functions.foodWaste.getFoodWasteById(id));
+      await dispatch(functions.foodWaste.getFoodWasteById(route.params.id));
 
       setIsLoading(false);
     };
 
     getItems();
-  }, [dispatch, id]);
+  }, [dispatch, route.params.id]);
 
   const renderFoodItem = ({ item }: any) => {
     const ActionContent = () => {

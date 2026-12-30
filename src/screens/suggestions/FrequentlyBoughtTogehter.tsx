@@ -18,8 +18,6 @@ interface FrequentlyBoughtTogehterProps {
 const FrequentlyBoughtTogehter = ({
   navigation, route,
 }: FrequentlyBoughtTogehterProps) => {
-  const { id } = route.params;
-
   const [isLoading, setIsLoading] = useState(false);
 
   const dispatch = useAppDispatch();
@@ -30,13 +28,13 @@ const FrequentlyBoughtTogehter = ({
     const getItems = async () => {
       setIsLoading(true);
 
-      await dispatch(functions.suggestions.getFrequentlyBoughtTogehter(id));
+      await dispatch(functions.suggestions.getFrequentlyBoughtTogehter(route.params.id));
 
       setIsLoading(false);
     };
 
     getItems();
-  }, [dispatch, id]);
+  }, [dispatch, route.params.id]);
 
   const renderItem = ({ item }: any) => {
     return (
