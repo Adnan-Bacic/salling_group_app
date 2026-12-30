@@ -1,0 +1,18 @@
+diff --git a/build/commands/runIOS/index.js b/build/commands/runIOS/index.js
+index 62594fbaa38dd118976cef0df9215fb2ded5183a..14daa32a8af686c7d74c47d29640a7e60ccb0a53 100644
+--- a/build/commands/runIOS/index.js
++++ b/build/commands/runIOS/index.js
+@@ -219,7 +219,12 @@ async function runOnSimulator(xcodeProject, mode, scheme, args, simulator) {
+   const activeDeveloperDir = _child_process().default.execFileSync('xcode-select', ['-p'], {
+     encoding: 'utf8'
+   }).trim();
+-  _child_process().default.execFileSync('open', [`${activeDeveloperDir}/Applications/Simulator.app`, '--args', '-CurrentDeviceUDID', selectedSimulator.udid]);
++  // Xcode 27 replaced Simulator.app with DeviceHub.app
++  let simulatorApp = `${activeDeveloperDir}/Applications/Simulator.app`;
++  if (!_fs().default.existsSync(simulatorApp)) {
++    simulatorApp = _path().default.join(activeDeveloperDir, '..', 'Applications', 'DeviceHub.app');
++  }
++  _child_process().default.execFileSync('open', [simulatorApp, '--args', '-CurrentDeviceUDID', selectedSimulator.udid]);
+   if (selectedSimulator.state !== 'Booted') {
+     bootSimulator(selectedSimulator);
+   }
