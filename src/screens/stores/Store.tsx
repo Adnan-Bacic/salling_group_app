@@ -8,7 +8,10 @@ import { MainTemplate } from 'src/templates';
 import { useAppSelector } from 'src/redux/hooks';
 import { storesSelector } from 'src/redux/selectors';
 import { Spinner } from 'src/components';
+import { StoresResponseType } from 'src/types2/responses';
 import { enums } from './helpers';
+
+type StoreHours = StoresResponseType[number]['hours'];
 
 interface StoreInterface {
   route: {
@@ -24,29 +27,29 @@ const Store: React.FunctionComponent<StoreInterface> = ({
 
   const { id } = route.params;
 
-  const currentStore = stores.storesData.find((store) => {
+  const currentStore = stores.storesData?.find((store) => {
     return store.id === id;
   });
 
   const [filtersShown, setFiltersShown] = useState(false);
   const [hoursType, setHoursType] = useState('');
-  const [currentlyFilteredItems, setCurrentlyFilteredItems] = useState(null);
+  const [currentlyFilteredItems, setCurrentlyFilteredItems] = useState<StoreHours | undefined>(undefined);
 
   useEffect(() => {
     const setInitialData = () => {
-      setCurrentlyFilteredItems(currentStore.hours);
+      setCurrentlyFilteredItems(currentStore?.hours);
     };
 
     setInitialData();
-  }, [currentStore.hours]);
+  }, [currentStore?.hours]);
 
   const reset = () => {
     setHoursType('');
-    setCurrentlyFilteredItems(currentStore.hours);
+    setCurrentlyFilteredItems(currentStore?.hours);
   };
 
   const showOpenOnly = () => {
-    const openOnly = currentStore.hours.filter((item) => {
+    const openOnly = currentStore?.hours.filter((item) => {
       return item.closed === false;
     });
 
@@ -108,7 +111,7 @@ const Store: React.FunctionComponent<StoreInterface> = ({
         >
           {Object.entries(enums.HourTypesNormal).map((type) => {
             const onPressChip = () => {
-              const filteredItemsByType = currentStore.hours.filter((item: any) => {
+              const filteredItemsByType = currentStore?.hours.filter((item) => {
                 return item.type === type[0];
               });
 
