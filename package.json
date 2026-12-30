@@ -72,5 +72,5 @@
     "@types/react": "^18",
     "@react-native-community/cli-platform-ios@npm:12.3.7": "patch:@react-native-community/cli-platform-ios@npm%3A12.3.7#~/.yarn/patches/@react-native-community-cli-platform-ios-npm-12.3.7-eaa9f06c1a.patch"
   },
-  "packageManager": "yarn@4.1.0"
+  "packageManager": "yarn@4.19.0"
 }
