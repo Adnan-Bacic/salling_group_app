@@ -19,6 +19,8 @@ const MaterialTabBar: React.FunctionComponent<BottomTabBarProps> = ({
     <BottomNavigation.Bar
       // use the navigation colors instead of the paper ones
       theme={{ colors: { primary: colors.primary, surface: colors.card } }}
+      // paper 5 doesnt fade the inactive labels itself
+      inactiveColor="rgba(255, 255, 255, 0.5)"
       navigationState={state}
       safeAreaInsets={insets}
       onTabPress={({ route, preventDefault }) => {
