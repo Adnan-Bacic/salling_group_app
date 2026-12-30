@@ -1115,10 +1115,14 @@ PODS:
     - React-perflogger (= 0.73.11)
   - RNInAppBrowser (3.6.3):
     - React-Core
-  - RNScreens (3.6.0):
+  - RNScreens (3.31.1):
+    - glog
+    - RCT-Folly (= 2022.05.16.00)
     - React-Core
     - React-RCTImage
-  - RNVectorIcons (8.1.0):
+  - RNVectorIcons (10.2.0):
+    - glog
+    - RCT-Folly (= 2022.05.16.00)
     - React-Core
   - SocketRocket (0.6.1)
   - Yoga (1.14.0)
@@ -1387,8 +1391,8 @@ SPEC CHECKSUMS:
   React-utils: eaaed6083fccd050a594baf1d72db5f949a3b9bb
   ReactCommon: 1a93f1ef5c6e33bf14b9563cdb8e7621a893aa37
   RNInAppBrowser: 3ff3a3b8f458aaf25aaee879d057352862edf357
-  RNScreens: eb0dfb2d6b21d2d7f980ad46b14eb306d2f1062e
-  RNVectorIcons: 31cebfcf94e8cf8686eb5303ae0357da64d7a5a4
+  RNScreens: 134a7511b12b8eb440b87aac21e36a71295d6024
+  RNVectorIcons: 04d49881dab53fb3397b1129085271d9d21885c1
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   Yoga: 1f93d5925ea12fb0880b21efe3566677337cf2ed
 
