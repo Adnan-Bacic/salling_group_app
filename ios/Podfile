@@ -17,9 +17,6 @@ end
 target 'salling_group_app' do
   config = use_native_modules!
 
-  # MANUAL - vector-icons doesnt support autolinking
-  pod 'RNVectorIcons', :path => '../node_modules/react-native-vector-icons'
-
   use_react_native!(
     :path => config[:reactNativePath],
     # An absolute path to your application root.
