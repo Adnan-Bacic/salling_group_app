@@ -579,11 +579,11 @@ const Stores: React.FunctionComponent<StoresInterface> = ({
           to have the correct ui elements show
           */}
         <FlatList
-          data={!isLoading ? stores.storesData : null}
+          data={!isLoading ? stores.storesData : undefined}
           renderItem={renderStoreItem}
-          ListEmptyComponent={!isLoading ? <NoResults /> : null}
-          ListHeaderComponent={filterViewContent()}
-          ListFooterComponent={isLoading ? <Spinner /> : null}
+          ListEmptyComponent={!isLoading ? <NoResults /> : undefined}
+          ListHeaderComponent={filterViewContent() ?? undefined}
+          ListFooterComponent={isLoading ? <Spinner /> : undefined}
         />
       </>
     </MainTemplate>

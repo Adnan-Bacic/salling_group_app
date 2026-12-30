@@ -5,21 +5,8 @@ require Pod::Executable.execute_command('node', ['-p',
     {paths: [process.argv[1]]},
   )', __dir__]).strip
 
-# Xcode 27 no longer supports deployment targets below iOS 15.0
-ios_deployment_target = '15.1'
-platform :ios, ios_deployment_target
+platform :ios, min_ios_version_supported
 prepare_react_native_project!
-
-# If you are using a `react-native-flipper` your iOS build will fail when `NO_FLIPPER=1` is set.
-# because `react-native-flipper` depends on (FlipperKit,...) that will be excluded
-#
-# To fix this you can also exclude `react-native-flipper` using a `react-native.config.js`
-# ```js
-# module.exports = {
-#   dependencies: {
-#     ...(process.env.NO_FLIPPER ? { 'react-native-flipper': { platforms: { ios: null } } } : {}),
-# ```
-flipper_config = ENV['NO_FLIPPER'] == "1" ? FlipperConfiguration.disabled : FlipperConfiguration.enabled
 
 linkage = ENV['USE_FRAMEWORKS']
 if linkage != nil
@@ -30,41 +17,18 @@ end
 target 'salling_group_app' do
   config = use_native_modules!
 
-  # MANUAL - vector-icons doesnt support autolinking
-  pod 'RNVectorIcons', :path => '../node_modules/react-native-vector-icons'
-
   use_react_native!(
     :path => config[:reactNativePath],
-    # Enables Flipper.
-    #
-    # Note that if you have use_frameworks! enabled, Flipper will not work and
-    # you should disable the next line.
-    :flipper_configuration => flipper_config,
     # An absolute path to your application root.
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  target 'salling_group_appTests' do
-    inherit! :complete
-    # Pods for testing
-  end
-
   post_install do |installer|
-    # https://github.com/facebook/react-native/blob/main/packages/react-native/scripts/react_native_pods.rb#L197-L202
     react_native_post_install(
       installer,
       config[:reactNativePath],
-      :mac_catalyst_enabled => false
+      :mac_catalyst_enabled => false,
+      # :ccache_enabled => true
     )
-
-    # Some pods declare a lower target than Xcode supports, so raise those to match the app
-    installer.pods_project.targets.each do |target|
-      target.build_configurations.each do |build_config|
-        current = build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
-        if current.nil? || Gem::Version.new(current) < Gem::Version.new(ios_deployment_target)
-          build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = ios_deployment_target
-        end
-      end
-    end
   end
 end

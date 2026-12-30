@@ -2,7 +2,12 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import * as Screens from '../screens';
 
-const StoresStack = createNativeStackNavigator();
+type ParamList = {
+  Stores: undefined;
+  Store: { id: string };
+};
+
+const StoresStack = createNativeStackNavigator<ParamList>();
 
 const StoresNavigator: React.FunctionComponent = (): React.ReactElement => {
   return (

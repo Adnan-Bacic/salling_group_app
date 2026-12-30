@@ -8,6 +8,7 @@ import * as functions from 'src/redux/functions';
 import { ProductSuggestionItem, SuggestionsActionContent } from './components';
 
 interface SimilarProductsInterface {
+  navigation: any;
   route:{
     params:{
       id: string

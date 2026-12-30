@@ -1,5 +1,6 @@
 import { FoodWasteResponseType } from '../responses';
 
 export interface FoodWasteInterface {
-  foodItems: FoodWasteResponseType
+  foodItems: FoodWasteResponseType;
+  foodItemsId: any;
 }
